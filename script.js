@@ -131,23 +131,6 @@ function napokSzamitasa(datumStr) {
     return Math.round((cel - ma) / (1000 * 60 * 60 * 24));
 }
 
-// Google Naptár emlékeztető link generálása
-function naptarLinkKeszites(item) {
-    const d = new Date(item.lejarat);
-    let datum = "";
-    if (!isNaN(d.getTime())) {
-        const ev = d.getFullYear();
-        const ho = String(d.getMonth() + 1).padStart(2, "0");
-        const nap = String(d.getDate()).padStart(2, "0");
-        datum = `${ev}${ho}${nap}`;
-    } else {
-        datum = item.lejarat.replace(/[^0-9]/g, "").slice(0, 8);
-    }
-
-    const cim = encodeURIComponent(`⚠️ Sub-Killer: ${item.nev} lejár (${item.ar} Ft)`);
-    const leiras = encodeURIComponent(`Ne felejtsd el lemondani! ${item.link ? "Link: " + item.link : ""}`);
-    return `https://google.com/calendar/render{cim}&dates=${datum}/${datum}&details=${leiras}`;
-}
 
 // Adatok betöltése a táblázatból
 async function adatokatBetolt() {
@@ -255,7 +238,6 @@ function listaKirajzolas() {
                 </div>
             </div>
             <div class="sub-actions">
-                <a href="${naptarLinkKeszites(item)}" target="_blank" class="action-link cal-link">📅 Naptárba</a>
                 ${item.link ? `<a href="${item.link}" target="_blank" class="action-link">Lemondás ↗</a>` : ""}
                 <button class="del-btn" onclick="tetelLemondva('${item.id}', ${item.ar})">Lemondva ✓</button>
             </div>
