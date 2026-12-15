@@ -146,7 +146,7 @@ function naptarLinkKeszites(item) {
 
     const cim = encodeURIComponent(`⚠️ Sub-Killer: ${item.nev} lejár (${item.ar} Ft)`);
     const leiras = encodeURIComponent(`Ne felejtsd el lemondani! ${item.link ? "Link: " + item.link : ""}`);
-    return `https://google.com{cim}&dates=${datum}/${datum}&details=${leiras}`;
+    return `https://google.com/calendar/render{cim}&dates=${datum}/${datum}&details=${leiras}`;
 }
 
 // Adatok betöltése a táblázatból
