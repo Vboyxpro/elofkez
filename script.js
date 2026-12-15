@@ -248,7 +248,7 @@ function listaKirajzolas() {
         div.innerHTML = `
             <div class="sub-info">
                 <h4>${item.nev} ${item.tipus === "probanap" ? "⏳" : "🔄"}</h4>
-                <div class="sub-meta">${item.ar.toLocaleString("hu-HU")} Ft / ${item.ciklus} • ${item.lejarat}</div>
+               <div class="sub-meta">${item.ar.toLocaleString("hu-HU")} Ft / ${item.ciklus} • ${new Date(item.lejarat).toLocaleDateString('hu-HU')}</div>
                 <div class="badges-row">
                     <span class="days-badge">${napokSzoveg}</span>
                     <span class="cat-badge">${item.kategoria}</span>
