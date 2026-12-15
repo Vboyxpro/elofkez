@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sub-Killer | Előfizetés & Próbaidő Pajzs</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- 1. BEJELENTKEZÉS / REGISZTRÁCIÓ KÉPERNYŐ -->
+    <div id="auth-screen" class="card auth-card">
+        <div class="auth-header">
+            <h1>🛡️ Sub-Killer</h1>
+            <p class="subtitle">Védd meg a pénzed a felesleges levonásoktól!</p>
+        </div>
+
+        <h2 id="auth-title">Bejelentkezés</h2>
+        <form id="auth-form">
+            <input type="email" id="auth-email" placeholder="E-mail cím (ide jönnek a riasztások)" required>
+            <input type="text" id="auth-username" class="hidden" placeholder="Felhasználónév">
+            <input type="password" id="auth-password" placeholder="Jelszó" required>
+            <input type="text" id="auth-code" class="hidden" placeholder="Meghívókód (pl. VIP2026)">
+            <button type="submit" id="auth-submit-btn">Belépés</button>
+        </form>
+
+        <div id="auth-msg" class="status-msg hidden"></div>
+
+        <p class="toggle-text">
+            <span id="toggle-prompt">Nincs még fiókod?</span>
+            <strong id="toggle-auth-btn">Regisztráció</strong>
+        </p>
+    </div>
+
+    <!-- 2. FŐ ALKALMAZÁS KÉPERNYŐ -->
+    <div id="app-screen" class="hidden">
+        <header class="main-header">
+            <div>
+                <h1>🛡️ Sub-Killer</h1>
+                <span class="user-greeting">Üdv, <strong id="user-name-display"></strong>!</span>
+            </div>
+            <button id="logout-btn" class="secondary-small-btn">Kilépés</button>
+        </header>
+
+        <!-- 4 PÉNZÜGYI MUTATÓ -->
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span class="stat-label">Aktív havi kiadás</span>
+                <strong id="monthly-total" class="stat-value">0 Ft</strong>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Éves vetület</span>
+                <strong id="yearly-total" class="stat-value">0 Ft</strong>
+            </div>
+            <div class="stat-box warning-box">
+                <span class="stat-label">⏳ Próbaidők (veszély)</span>
+                <strong id="trial-total" class="stat-value">0 Ft</strong>
+            </div>
+            <div class="stat-box saved-box">
+                <span class="stat-label">💰 Megspórolt pénz</span>
+                <strong id="saved-total" class="stat-value">0 Ft</strong>
+            </div>
+        </div>
+
+        <!-- KATEGÓRIA BONTÁS -->
+        <div id="category-card" class="card hidden">
+            <h3 class="card-title">📊 Mire megy el a pénzed?</h3>
+            <div id="category-bars"></div>
+        </div>
+
+        <!-- ÚJ TÉTEL HOZZÁADÁSA -->
+        <div class="card">
+            <h3 class="card-title">+ Új próbaidő vagy előfizetés</h3>
+            <form id="sub-form">
+                <div class="form-row">
+                    <input type="text" id="sub-name" placeholder="Szolgáltatás (pl. Netflix, AI...)" required>
+                    <input type="number" id="sub-price" placeholder="Ár (Ft)" required>
+                </div>
+                <div class="form-row">
+                    <select id="sub-type">
+                        <option value="probanap">⏳ Ingyenes próbaidőszak</option>
+                        <option value="elofizetes">🔄 Aktív előfizetés</option>
+                    </select>
+                    <select id="sub-cycle">
+                        <option value="havi">Havonta vonja</option>
+                        <option value="eves">Évente vonja</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <select id="sub-category">
+                        <option value="Streaming / Zene">🎬 Streaming / Zene</option>
+                        <option value="AI / Szoftver">🤖 AI / Szoftver</option>
+                        <option value="Játék">🎮 Játék</option>
+                        <option value="Edzés / Egészség">💪 Edzés / Egészség</option>
+                        <option value="Egyéb">📦 Egyéb</option>
+                    </select>
+                    <input type="date" id="sub-date" required>
+                </div>
+                <div class="form-group">
+                    <input type="url" id="sub-link" placeholder="Lemondási link (opcionális, pl. https://...)">
+                </div>
+                <button type="submit" id="add-sub-btn">Védelem bekapcsolása</button>
+            </form>
+        </div>
+
+        <!-- SZŰRŐ ÉS LISTA -->
+        <div class="list-header">
+            <span class="section-title">Figyelt tételek</span>
+            <select id="filter-select" class="filter-dropdown">
+                <option value="all">Összes mutatása</option>
+                <option value="probanap">Csak próbaidők</option>
+                <option value="elofizetes">Csak aktív előfizetések</option>
+            </select>
+        </div>
+        <div id="sub-list" class="sub-list">
+            <p class="muted-text">Adatok betöltése...</p>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
