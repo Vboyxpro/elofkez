@@ -332,3 +332,69 @@ button:disabled {
     font-size: 14px;
     margin: 20px 0;
 }
+.pwa-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid #334155;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
+    padding: 12px 16px;
+    z-index: 9999;
+}
+
+.pwa-content {
+    max-width: 540px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.pwa-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pwa-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+}
+
+.pwa-left h4 {
+    font-size: 14px;
+    color: #ffffff;
+    margin-bottom: 2px;
+}
+
+.pwa-left p {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.pwa-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pwa-btn {
+    width: auto;
+    padding: 8px 16px;
+    font-size: 13px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+}
+
+.pwa-close {
+    width: auto;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 16px;
+    padding: 4px 8px;
+}
